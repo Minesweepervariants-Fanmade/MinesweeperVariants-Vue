@@ -7,7 +7,7 @@
   >
     <u>[{{ ruleCode }}] {{ get_name(props.ruleCode) }}</u>
     <span
-      v-if="props.lit?.value || settings.showDescription || props.ruleCode == 'R' || hovered"
+      v-if="(props.lit?.value && !settings.forceHideDescription) || settings.showDescription || props.ruleCode == 'R' || hovered"
       class="rule-desc"
     >
       : {{ get_desc(props.ruleCode) }}
@@ -36,11 +36,16 @@ const hovered = ref(false)
 
 .rule-line {
   margin-bottom: variables.scaled(5);
-  width: max-content;
+  width: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+  white-space: normal;
 
   u {
     text-decoration-thickness: 0;
     text-decoration-color: rgb(from var(--foreground-color) r g b / 50%);
+    white-space: normal;
   }
 }
 

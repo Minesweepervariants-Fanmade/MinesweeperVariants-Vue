@@ -68,6 +68,7 @@ export interface GameSettings {
   mouseShortcuts: MouseShortcuts // 鼠标快捷键配置
   seed?: string // 随机种子
   showDescription: boolean
+  forceHideDescription: boolean
   backgroundImage?: string // base64图片数据
   backgroundImageCss?: string // 背景图片自定义CSS
   customTheme: {
@@ -141,6 +142,7 @@ export const defaultSettings: GameSettings = {
   },
   seed: '',
   showDescription: true,
+  forceHideDescription: false,
   backgroundImage: '',
   backgroundImageCss: 'opacity:0.2; filter:blur(2px);'
   ,
