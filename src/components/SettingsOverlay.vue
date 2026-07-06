@@ -14,8 +14,7 @@
         href="https://github.com/KoolShow/MinesweeperVariants-Vue"
         target="_blank"
         rel="noopener noreferrer"
-        >GitHub</a
-      >
+      >GitHub</a>
     </h3>
     <div class="settings-content">
       <div class="setting-section">
@@ -28,14 +27,14 @@
               type="number"
               class="setting-input grid-size-input"
               :min="1"
-            />
+            >
             <span class="grid-separator">×</span>
             <input
               v-model.number="localSettings.gridHeight"
               type="number"
               class="setting-input grid-size-input"
               :min="1"
-            />
+            >
           </div>
         </div>
         <div class="setting-item">
@@ -46,7 +45,7 @@
               type="number"
               class="setting-input"
               :min="-1"
-            />
+            >
             <BaseButton
               variant="simple"
               size="small"
@@ -55,8 +54,7 @@
                   localSettings.mineCount = -1
                 }
               "
-              >自动</BaseButton
-            >
+            >自动</BaseButton>
           </div>
         </div>
         <div class="setting-item">
@@ -67,7 +65,7 @@
               type="text"
               class="setting-input"
               placeholder="任意字符串"
-            />
+            >
             <BaseButton variant="simple" size="small" @click="generateRandomSeed">随机</BaseButton>
             <BaseButton variant="simple" size="small" @click="clearSeed">清空</BaseButton>
           </div>
@@ -82,7 +80,7 @@
               :min="0"
               :max="1"
               :step="0.01"
-            />
+            >
             <BaseButton
               variant="simple"
               size="small"
@@ -91,8 +89,7 @@
                   localSettings.ratio = 0.3
                 }
               "
-              >默认</BaseButton
-            >
+            >默认</BaseButton>
           </div>
         </div>
         <div class="setting-item">
@@ -104,7 +101,7 @@
               class="setting-input"
               :min="1"
               placeholder="不限"
-            />
+            >
             <span class="grid-separator">~</span>
             <input
               v-model.number="localSettings.diffMax"
@@ -112,7 +109,7 @@
               class="setting-input"
               :min="1"
               placeholder="不限"
-            />
+            >
             <BaseButton variant="simple" size="small" @click="clearDiff">不限</BaseButton>
           </div>
         </div>
@@ -128,15 +125,14 @@
               class="setting-input"
               placeholder="输入规则代码"
               @keyup.enter="handleAddRule"
-            />
+            >
             <BaseButton variant="simple" size="small" @click="handleAddRule">添加</BaseButton>
             <BaseButton
               variant="simple"
               size="small"
               style="margin-bottom: 0"
               @click="handleFetchRules"
-              >更新</BaseButton
-            >
+            >更新</BaseButton>
           </div>
         </div>
         <div class="rules-container">
@@ -189,7 +185,7 @@
             v-model="localSettings.serverUrl"
             type="url"
             class="setting-input server-url-input"
-          />
+          >
         </div>
         <div class="setting-note">
           <small>更改服务器地址后需要重新加载游戏</small>
@@ -215,7 +211,7 @@
                   type="radio"
                   :value="mode"
                   class="game-mode-radio"
-                />
+                >
                 <label :for="`mode-${mode}`" class="game-mode-title">
                   {{ gameModeDescriptions[mode].title }}
                 </label>
@@ -239,7 +235,7 @@
                     <input
                       v-model="localSettings.ultimateModeOptions[key as keyof UltimateModeOptions]"
                       type="checkbox"
-                    />
+                    >
                     <span class="checkmark" />
                     <span class="ultimate-option-symbol">{{ option.symbol }}</span>
                     <span class="ultimate-option-desc">{{ option.description }}</span>
@@ -268,25 +264,25 @@
             <tbody>
               <tr>
                 <td>背景颜色</td>
-                <td><input v-model="localSettings.customTheme.backgroundColor" type="color" /></td>
+                <td><input v-model="localSettings.customTheme.backgroundColor" type="color"></td>
                 <td>前景颜色</td>
-                <td><input v-model="localSettings.customTheme.foregroundColor" type="color" /></td>
+                <td><input v-model="localSettings.customTheme.foregroundColor" type="color"></td>
               </tr>
               <tr>
                 <td>错误颜色</td>
-                <td><input v-model="localSettings.customTheme.errorColor" type="color" /></td>
+                <td><input v-model="localSettings.customTheme.errorColor" type="color"></td>
                 <td>提示颜色</td>
-                <td><input v-model="localSettings.customTheme.hintColor" type="color" /></td>
+                <td><input v-model="localSettings.customTheme.hintColor" type="color"></td>
               </tr>
               <tr>
                 <td>第二提示颜色</td>
-                <td><input v-model="localSettings.customTheme.hint2Color" type="color" /></td>
+                <td><input v-model="localSettings.customTheme.hint2Color" type="color"></td>
                 <td>旗帜颜色</td>
-                <td><input v-model="localSettings.customTheme.flagColor" type="color" /></td>
+                <td><input v-model="localSettings.customTheme.flagColor" type="color"></td>
               </tr>
               <tr>
                 <td>指针颜色</td>
-                <td><input v-model="localSettings.customTheme.pointerColorBase" type="color" /></td>
+                <td><input v-model="localSettings.customTheme.pointerColorBase" type="color"></td>
                 <td>指针不透明度</td>
                 <td>
                   <input
@@ -296,7 +292,7 @@
                     min="0"
                     max="1"
                     step="0.01"
-                  />
+                  >
                 </td>
               </tr>
             </tbody>
@@ -310,13 +306,13 @@
             accept="image/*"
             class="setting-input"
             @change="onBackgroundImageChange"
-          />
+          >
           <div
             v-if="localSettings.backgroundImage"
             class="background-image-preview-wrapper"
             @click="clearBackgroundImage"
           >
-            <img :src="localSettings.backgroundImage" class="background-image-preview" />
+            <img :src="localSettings.backgroundImage" class="background-image-preview">
             <span class="background-image-clear">✖</span>
           </div>
         </div>
@@ -333,7 +329,7 @@
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.drawTransparent" type="checkbox" />
+            <input v-model="localSettings.drawTransparent" type="checkbox">
             <span class="checkmark" />
             画图透明度
           </label>
@@ -341,14 +337,14 @@
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.showRowColLabel" type="checkbox" />
+            <input v-model="localSettings.showRowColLabel" type="checkbox">
             <span class="checkmark" />
             显示行列标号
           </label>
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.showDescription" type="checkbox" />
+            <input v-model="localSettings.showDescription" type="checkbox">
             <span class="checkmark" />
             显示描述
           </label>
@@ -356,7 +352,7 @@
         </div>
         <div v-if="!localSettings.showDescription" class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.forceHideDescription" type="checkbox" />
+            <input v-model="localSettings.forceHideDescription" type="checkbox">
             <span class="checkmark" />
             强制隐藏描述
           </label>
@@ -371,12 +367,12 @@
             :min="0"
             :max="5000"
             :step="50"
-          />
+          >
           <span class="setting-note">加载动画显示前的延迟时间，延迟大时可调为0</span>
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.hideEffectsOnButtons" type="checkbox" />
+            <input v-model="localSettings.hideEffectsOnButtons" type="checkbox">
             <span class="checkmark" />
             隐藏按钮特效
           </label>
@@ -388,13 +384,11 @@
         <h4 class="section-title">开发者设置</h4>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.ignoreVersionErrors" type="checkbox" />
+            <input v-model="localSettings.ignoreVersionErrors" type="checkbox">
             <span class="checkmark" />
             忽略版本错误
           </label>
-          <span class="setting-note"
-            >启用后会在某些版本检测或兼容性校验中忽略错误提示（仅供开发调试使用）</span
-          >
+          <span class="setting-note">启用后会在某些版本检测或兼容性校验中忽略错误提示（仅供开发调试使用）</span>
         </div>
       </div>
 
@@ -403,14 +397,14 @@
         <h4 class="section-title">控制设置</h4>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.touchMode" type="checkbox" />
+            <input v-model="localSettings.touchMode" type="checkbox">
             <span class="checkmark" />
             触屏模式
           </label>
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.swapMouseButtons" type="checkbox" />
+            <input v-model="localSettings.swapMouseButtons" type="checkbox">
             <span class="checkmark" />
             交换鼠标左右键
           </label>
