@@ -7,9 +7,17 @@
     @close="onClose"
     @update:visible="$emit('update:visible', $event)"
   >
-    <h3 class="settings-title">游戏设置 - <a class="github-link" href="https://github.com/KoolShow/MinesweeperVariants-Vue" target="_blank" rel="noopener noreferrer">GitHub</a></h3>
+    <h3 class="settings-title">
+      游戏设置 -
+      <a
+        class="github-link"
+        href="https://github.com/KoolShow/MinesweeperVariants-Vue"
+        target="_blank"
+        rel="noopener noreferrer"
+        >GitHub</a
+      >
+    </h3>
     <div class="settings-content">
-
       <div class="setting-section">
         <h4 class="section-title">盘面设置</h4>
         <div class="setting-item">
@@ -20,14 +28,14 @@
               type="number"
               class="setting-input grid-size-input"
               :min="1"
-            >
+            />
             <span class="grid-separator">×</span>
             <input
               v-model.number="localSettings.gridHeight"
               type="number"
               class="setting-input grid-size-input"
               :min="1"
-            >
+            />
           </div>
         </div>
         <div class="setting-item">
@@ -38,8 +46,17 @@
               type="number"
               class="setting-input"
               :min="-1"
+            />
+            <BaseButton
+              variant="simple"
+              size="small"
+              @click="
+                () => {
+                  localSettings.mineCount = -1
+                }
+              "
+              >自动</BaseButton
             >
-            <BaseButton variant="simple" size="small" @click="()=>{localSettings.mineCount = -1}">自动</BaseButton>
           </div>
         </div>
         <div class="setting-item">
@@ -50,17 +67,60 @@
               type="text"
               class="setting-input"
               placeholder="任意字符串"
-            >
+            />
             <BaseButton variant="simple" size="small" @click="generateRandomSeed">随机</BaseButton>
             <BaseButton variant="simple" size="small" @click="clearSeed">清空</BaseButton>
           </div>
         </div>
+        <div class="setting-item">
+          <label class="setting-label">问号比例：</label>
+          <div class="setting-input-wrapper">
+            <input
+              v-model.number="localSettings.ratio"
+              type="number"
+              class="setting-input"
+              :min="0"
+              :max="1"
+              :step="0.01"
+            />
+            <BaseButton
+              variant="simple"
+              size="small"
+              @click="
+                () => {
+                  localSettings.ratio = 0.3
+                }
+              "
+              >默认</BaseButton
+            >
+          </div>
+        </div>
+        <div class="setting-item">
+          <label class="setting-label">难度范围：</label>
+          <div class="setting-input-wrapper">
+            <input
+              v-model.number="localSettings.diffMin"
+              type="number"
+              class="setting-input"
+              :min="1"
+              placeholder="不限"
+            />
+            <span class="grid-separator">~</span>
+            <input
+              v-model.number="localSettings.diffMax"
+              type="number"
+              class="setting-input"
+              :min="1"
+              placeholder="不限"
+            />
+            <BaseButton variant="simple" size="small" @click="clearDiff">不限</BaseButton>
+          </div>
+        </div>
       </div>
 
-
       <div class="setting-section">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <h4 class="section-title" style="margin-bottom: 0;">游戏规则</h4>
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <h4 class="section-title" style="margin-bottom: 0">游戏规则</h4>
           <div class="rule-input">
             <input
               v-model="newRuleInput"
@@ -68,9 +128,15 @@
               class="setting-input"
               placeholder="输入规则代码"
               @keyup.enter="handleAddRule"
-            >
+            />
             <BaseButton variant="simple" size="small" @click="handleAddRule">添加</BaseButton>
-            <BaseButton variant="simple" size="small" style="margin-bottom: 0;" @click="handleFetchRules">更新</BaseButton>
+            <BaseButton
+              variant="simple"
+              size="small"
+              style="margin-bottom: 0"
+              @click="handleFetchRules"
+              >更新</BaseButton
+            >
           </div>
         </div>
         <div class="rules-container">
@@ -89,9 +155,7 @@
                 <span class="rule-name">{{ rule.name }}</span>
                 <span class="rule-type">{{ rule.type }}</span>
               </div>
-              <div v-if="enabledRules.length === 0" class="rules-empty">
-                点击右侧规则来启用
-              </div>
+              <div v-if="enabledRules.length === 0" class="rules-empty">点击右侧规则来启用</div>
             </div>
           </div>
 
@@ -110,9 +174,7 @@
                 <span class="rule-name">{{ rule.name }}</span>
                 <span class="rule-type">{{ rule.type }}</span>
               </div>
-              <div v-if="availableRules.length === 0" class="rules-empty">
-                无可用规则
-              </div>
+              <div v-if="availableRules.length === 0" class="rules-empty">无可用规则</div>
             </div>
           </div>
         </div>
@@ -127,7 +189,7 @@
             v-model="localSettings.serverUrl"
             type="url"
             class="setting-input server-url-input"
-          >
+          />
         </div>
         <div class="setting-note">
           <small>更改服务器地址后需要重新加载游戏</small>
@@ -140,7 +202,7 @@
         <div class="setting-item">
           <div class="game-mode-container">
             <div
-              v-for="mode in (['normal', 'expert', 'ultimate', 'puzzle'] as const)"
+              v-for="mode in ['normal', 'expert', 'ultimate', 'puzzle'] as const"
               :key="mode"
               class="game-mode-item"
               :class="{ active: localSettings.gameMode === mode }"
@@ -153,7 +215,7 @@
                   type="radio"
                   :value="mode"
                   class="game-mode-radio"
-                >
+                />
                 <label :for="`mode-${mode}`" class="game-mode-title">
                   {{ gameModeDescriptions[mode].title }}
                 </label>
@@ -163,7 +225,10 @@
               </div>
 
               <!-- 终极模式子选项 -->
-              <div v-if="mode === 'ultimate' && localSettings.gameMode === 'ultimate'" class="ultimate-options">
+              <div
+                v-if="mode === 'ultimate' && localSettings.gameMode === 'ultimate'"
+                class="ultimate-options"
+              >
                 <div
                   v-for="(option, key) in ultimateModeOptionDescriptions"
                   :key="key"
@@ -174,7 +239,7 @@
                     <input
                       v-model="localSettings.ultimateModeOptions[key as keyof UltimateModeOptions]"
                       type="checkbox"
-                    >
+                    />
                     <span class="checkmark" />
                     <span class="ultimate-option-symbol">{{ option.symbol }}</span>
                     <span class="ultimate-option-desc">{{ option.description }}</span>
@@ -192,11 +257,9 @@
         <div class="setting-item">
           <label class="setting-label">主题：</label>
           <select v-model="localSettings.theme" class="setting-select">
-            <option
-              v-for="opt in themeOptions"
-              :key="opt.value"
-              :value="opt.value"
-            >{{ opt.label }}</option>
+            <option v-for="opt in themeOptions" :key="opt.value" :value="opt.value">
+              {{ opt.label }}
+            </option>
           </select>
         </div>
         <div v-if="localSettings.theme === 'custom'" class="setting-item">
@@ -205,43 +268,55 @@
             <tbody>
               <tr>
                 <td>背景颜色</td>
-                <td><input v-model="localSettings.customTheme.backgroundColor" type="color"></td>
+                <td><input v-model="localSettings.customTheme.backgroundColor" type="color" /></td>
                 <td>前景颜色</td>
-                <td><input v-model="localSettings.customTheme.foregroundColor" type="color"></td>
+                <td><input v-model="localSettings.customTheme.foregroundColor" type="color" /></td>
               </tr>
               <tr>
                 <td>错误颜色</td>
-                <td><input v-model="localSettings.customTheme.errorColor" type="color"></td>
+                <td><input v-model="localSettings.customTheme.errorColor" type="color" /></td>
                 <td>提示颜色</td>
-                <td><input v-model="localSettings.customTheme.hintColor" type="color"></td>
+                <td><input v-model="localSettings.customTheme.hintColor" type="color" /></td>
               </tr>
               <tr>
                 <td>第二提示颜色</td>
-                <td><input v-model="localSettings.customTheme.hint2Color" type="color"></td>
+                <td><input v-model="localSettings.customTheme.hint2Color" type="color" /></td>
                 <td>旗帜颜色</td>
-                <td><input v-model="localSettings.customTheme.flagColor" type="color"></td>
+                <td><input v-model="localSettings.customTheme.flagColor" type="color" /></td>
               </tr>
               <tr>
                 <td>指针颜色</td>
-                <td><input v-model="localSettings.customTheme.pointerColorBase" type="color"></td>
+                <td><input v-model="localSettings.customTheme.pointerColorBase" type="color" /></td>
                 <td>指针不透明度</td>
-                <td><input
-                  v-model.number="localSettings.customTheme.pointerAlpha"
-                  class="setting-input"
-                  type="number"
-                  min="0"
-                  max="1"
-                  step="0.01"
-                ></td>
+                <td>
+                  <input
+                    v-model.number="localSettings.customTheme.pointerAlpha"
+                    class="setting-input"
+                    type="number"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                  />
+                </td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="setting-item">
           <label class="setting-label">背景图片：</label>
-          <input v-if="!localSettings.backgroundImage" type="file" accept="image/*" class="setting-input" @change="onBackgroundImageChange">
-          <div v-if="localSettings.backgroundImage" class="background-image-preview-wrapper" @click="clearBackgroundImage">
-            <img :src="localSettings.backgroundImage" class="background-image-preview">
+          <input
+            v-if="!localSettings.backgroundImage"
+            type="file"
+            accept="image/*"
+            class="setting-input"
+            @change="onBackgroundImageChange"
+          />
+          <div
+            v-if="localSettings.backgroundImage"
+            class="background-image-preview-wrapper"
+            @click="clearBackgroundImage"
+          >
+            <img :src="localSettings.backgroundImage" class="background-image-preview" />
             <span class="background-image-clear">✖</span>
           </div>
         </div>
@@ -252,13 +327,13 @@
             class="setting-input"
             placeholder="输入css"
             rows="2"
-            style="resize: both;"
+            style="resize: both"
           />
           <span class="setting-note" />
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.drawTransparent" type="checkbox">
+            <input v-model="localSettings.drawTransparent" type="checkbox" />
             <span class="checkmark" />
             画图透明度
           </label>
@@ -266,14 +341,14 @@
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.showRowColLabel" type="checkbox">
+            <input v-model="localSettings.showRowColLabel" type="checkbox" />
             <span class="checkmark" />
             显示行列标号
           </label>
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.showDescription" type="checkbox">
+            <input v-model="localSettings.showDescription" type="checkbox" />
             <span class="checkmark" />
             显示描述
           </label>
@@ -281,7 +356,7 @@
         </div>
         <div v-if="!localSettings.showDescription" class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.forceHideDescription" type="checkbox">
+            <input v-model="localSettings.forceHideDescription" type="checkbox" />
             <span class="checkmark" />
             强制隐藏描述
           </label>
@@ -296,12 +371,12 @@
             :min="0"
             :max="5000"
             :step="50"
-          >
+          />
           <span class="setting-note">加载动画显示前的延迟时间，延迟大时可调为0</span>
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.hideEffectsOnButtons" type="checkbox">
+            <input v-model="localSettings.hideEffectsOnButtons" type="checkbox" />
             <span class="checkmark" />
             隐藏按钮特效
           </label>
@@ -313,11 +388,13 @@
         <h4 class="section-title">开发者设置</h4>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.ignoreVersionErrors" type="checkbox">
+            <input v-model="localSettings.ignoreVersionErrors" type="checkbox" />
             <span class="checkmark" />
             忽略版本错误
           </label>
-          <span class="setting-note">启用后会在某些版本检测或兼容性校验中忽略错误提示（仅供开发调试使用）</span>
+          <span class="setting-note"
+            >启用后会在某些版本检测或兼容性校验中忽略错误提示（仅供开发调试使用）</span
+          >
         </div>
       </div>
 
@@ -326,14 +403,14 @@
         <h4 class="section-title">控制设置</h4>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.touchMode" type="checkbox">
+            <input v-model="localSettings.touchMode" type="checkbox" />
             <span class="checkmark" />
             触屏模式
           </label>
         </div>
         <div class="setting-item">
           <label class="setting-checkbox">
-            <input v-model="localSettings.swapMouseButtons" type="checkbox">
+            <input v-model="localSettings.swapMouseButtons" type="checkbox" />
             <span class="checkmark" />
             交换鼠标左右键
           </label>
@@ -346,8 +423,8 @@
           ref="shortcutSettingsRef"
           :keyboard-shortcuts="localSettings.keyboardShortcuts"
           :mouse-shortcuts="localSettings.mouseShortcuts"
-          @update:keyboard-shortcuts="(shortcuts) => localSettings.keyboardShortcuts = shortcuts"
-          @update:mouse-shortcuts="(shortcuts) => localSettings.mouseShortcuts = shortcuts"
+          @update:keyboard-shortcuts="shortcuts => (localSettings.keyboardShortcuts = shortcuts)"
+          @update:mouse-shortcuts="shortcuts => (localSettings.mouseShortcuts = shortcuts)"
         />
       </div>
     </div>
@@ -365,7 +442,12 @@ import BaseModal from '@/components/BaseModal.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import ShortcutSettings from '@/components/ShortcutSettings.vue'
 import type { GameSettings, GameMode, UltimateModeOptions } from '@/composables/useSettings'
-import { defaultSettings, gameModeDescriptions, ultimateModeOptionDescriptions, useSettings } from '@/composables/useSettings'
+import {
+  defaultSettings,
+  gameModeDescriptions,
+  ultimateModeOptionDescriptions,
+  useSettings,
+} from '@/composables/useSettings'
 import { generateRandomSeedString } from '@/utils/gameUtils'
 
 import { useTheme } from '@/composables/useTheme'
@@ -393,7 +475,7 @@ interface Emits {
 const props = withDefaults(defineProps<Props>(), {
   visible: false,
   closeOnBackdrop: true,
-  settings: () => (defaultSettings),
+  settings: () => defaultSettings,
 })
 
 const emit = defineEmits<Emits>()
@@ -419,7 +501,7 @@ function clearBackgroundImage() {
 // 监听主题变化并应用到系统
 watch(
   () => localSettings.value.theme,
-  (newTheme) => {
+  newTheme => {
     if (newTheme) {
       setTheme(newTheme)
       // 如果是自定义主题，应用自定义变量
@@ -433,19 +515,21 @@ watch(
 // 监听自定义主题字段变化，实时更新 CSS 变量
 watch(
   () => localSettings.value.customTheme,
-  (customTheme) => {
+  customTheme => {
     if (localSettings.value.theme === 'custom' && customTheme) {
       // 自动拼接 pointerColor
       if (customTheme.pointerColorBase && typeof customTheme.pointerAlpha === 'number') {
         // 解析 hex 或 rgb
-        let r = 255, g = 255, b = 255;
-        const hex = customTheme.pointerColorBase;
+        let r = 255,
+          g = 255,
+          b = 255
+        const hex = customTheme.pointerColorBase
         if (/^#([\da-fA-F]{6})$/.test(hex)) {
-          r = parseInt(hex.slice(1,3),16);
-          g = parseInt(hex.slice(3,5),16);
-          b = parseInt(hex.slice(5,7),16);
+          r = parseInt(hex.slice(1, 3), 16)
+          g = parseInt(hex.slice(3, 5), 16)
+          b = parseInt(hex.slice(5, 7), 16)
         }
-        customTheme.pointerColor = `rgba(${r},${g},${b},${customTheme.pointerAlpha})`;
+        customTheme.pointerColor = `rgba(${r},${g},${b},${customTheme.pointerAlpha})`
       }
       setCustomTheme(customTheme)
     }
@@ -453,20 +537,21 @@ watch(
   { deep: true }
 )
 
-
 // 启用的规则列表
 const enabledRules = computed(() => {
   return localSettings.value.enabledRules.map(code => ({
     code,
-    ...RULE_DEFINITIONS[code] ? {
-      type: RULE_DEFINITIONS[code][0],
-      name: RULE_DEFINITIONS[code][1],
-      description: RULE_DEFINITIONS[code][2]
-    } : {
-      type: 'unknown' as RuleType,
-      name: '未知规则',
-      description: '未定义的规则'
-    }
+    ...(RULE_DEFINITIONS[code]
+      ? {
+          type: RULE_DEFINITIONS[code][0],
+          name: RULE_DEFINITIONS[code][1],
+          description: RULE_DEFINITIONS[code][2],
+        }
+      : {
+          type: 'unknown' as RuleType,
+          name: '未知规则',
+          description: '未定义的规则',
+        }),
   }))
 })
 
@@ -478,7 +563,7 @@ const availableRules = computed(() => {
       code,
       type,
       name,
-      description
+      description,
     }))
     .filter(({ code, type, name, description }) =>
       `${code}, ${type}, ${name}, ${description}`
@@ -546,7 +631,7 @@ const onReset = () => {
 defineExpose({
   shortcutSettingsRef,
   onSave,
-  onClose
+  onClose,
 })
 
 // 随机种子生成函数
@@ -559,6 +644,11 @@ function clearSeed() {
   localSettings.value.seed = ''
 }
 
+// 清空难度范围
+function clearDiff() {
+  localSettings.value.diffMin = null
+  localSettings.value.diffMax = null
+}
 </script>
 
 <style scoped lang="scss">
@@ -575,12 +665,13 @@ function clearSeed() {
     vertical-align: middle;
     white-space: nowrap;
   }
-  td:nth-child(2), td:nth-child(4) {
+  td:nth-child(2),
+  td:nth-child(4) {
     min-width: variables.scaled(120);
     width: variables.scaled(160);
     max-width: variables.scaled(200);
   }
-  input[type="color"] {
+  input[type='color'] {
     width: variables.scaled(32);
     height: variables.scaled(32);
     background-color: transparent;
@@ -588,7 +679,7 @@ function clearSeed() {
     inline-size: variables.scaled(32);
     block-size: variables.scaled(32);
   }
-  input[type="number"] {
+  input[type='number'] {
     width: variables.scaled(60);
     min-width: variables.scaled(40);
     max-width: variables.scaled(80);
@@ -651,7 +742,6 @@ function clearSeed() {
   font-size: variables.scaled(14);
   border-radius: calc(variables.scaled(2));
   min-width: variables.scaled(80);
-
 }
 
 .server-url-input {
@@ -859,7 +949,6 @@ function clearSeed() {
   }
 }
 
-
 // 游戏模式设置样式
 .game-mode-container {
   width: 100%;
@@ -938,7 +1027,7 @@ function clearSeed() {
   color: #bbb;
   cursor: pointer;
 
-  input[type="checkbox"] {
+  input[type='checkbox'] {
     margin-right: variables.scaled(6);
     margin-top: variables.scaled(2);
     flex-shrink: 0;
@@ -1162,8 +1251,13 @@ kbd {
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
 }
 
 .shortcut-note {
@@ -1222,11 +1316,13 @@ kbd {
   height: variables.scaled(32);
   color: #fff;
   font-size: variables.scaled(20);
-  text-shadow: 0 0 variables.scaled(2) #000, 0 0 variables.scaled(4) #000;
+  text-shadow:
+    0 0 variables.scaled(2) #000,
+    0 0 variables.scaled(4) #000;
   text-align: center;
 }
 
-input[type="color"] {
+input[type='color'] {
   width: variables.scaled(32);
   height: variables.scaled(32);
   background-color: transparent;
@@ -1243,5 +1339,4 @@ a.github-link {
     text-decoration: underline;
   }
 }
-
 </style>
