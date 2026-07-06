@@ -7,41 +7,41 @@ export type GameMode = 'normal' | 'expert' | 'ultimate' | 'puzzle'
 export interface KeyboardShortcuts {
   [key: string]: string
   toggleDrawingToolbar: string // 切换绘图覆盖层
-  useCurrentTool: string     // 使用当前绘画工具
-  editCell: string           // 编辑纸笔单元格
-  brushTool: string          // 画笔工具
-  eraserTool: string         // 魔术橡皮
-  markerTool: string         // 标记工具
-  colorPalette: string       // 颜色面板
-  brushPanel: string         // 笔刷面板
-  clearCanvas: string        // 清空画布
-  undo: string              // 撤销
-  redo: string              // 重做
-  resetGame: string         // 重置游戏
-  themeToggle: string       // 主题切换
+  useCurrentTool: string // 使用当前绘画工具
+  editCell: string // 编辑纸笔单元格
+  brushTool: string // 画笔工具
+  eraserTool: string // 魔术橡皮
+  markerTool: string // 标记工具
+  colorPalette: string // 颜色面板
+  brushPanel: string // 笔刷面板
+  clearCanvas: string // 清空画布
+  undo: string // 撤销
+  redo: string // 重做
+  resetGame: string // 重置游戏
+  themeToggle: string // 主题切换
 }
 
 // 鼠标快捷键配置类型
 export interface MouseShortcuts {
   [key: string]: string
   toggleDrawingToolbar: string // 切换绘图覆盖层
-  brushTool: string          // 画笔工具
-  eraserTool: string         // 魔术橡皮
-  markerTool: string         // 标记工具
-  colorPalette: string       // 颜色面板
-  brushPanel: string         // 笔刷面板
-  clearCanvas: string        // 清空画布
-  undo: string              // 撤销
-  redo: string              // 重做
-  resetGame: string         // 重置游戏
+  brushTool: string // 画笔工具
+  eraserTool: string // 魔术橡皮
+  markerTool: string // 标记工具
+  colorPalette: string // 颜色面板
+  brushPanel: string // 笔刷面板
+  clearCanvas: string // 清空画布
+  undo: string // 撤销
+  redo: string // 重做
+  resetGame: string // 重置游戏
 }
 
 // 终极模式子选项
 export interface UltimateModeOptions {
-  autoHint: boolean      // +A: 自动按下提示按钮
-  forceFlag: boolean     // +F: 必须标出所有可确定的雷格
+  autoHint: boolean // +A: 自动按下提示按钮
+  forceFlag: boolean // +F: 必须标出所有可确定的雷格
   showMineCount: boolean // +R: 不隐藏总雷数
-  forceSide: boolean     // +S: 必须标出所有可确定的副板格
+  forceSide: boolean // +S: 必须标出所有可确定的副板格
   hideRemaining: boolean // +!: 不显示剩余可断定格数信息
 }
 
@@ -49,8 +49,8 @@ export interface GameSettings {
   gridWidth: number
   gridHeight: number
   mineCount: number
-  enabledRules: string[]  // 启用的规则代号数组
-  gameMode: GameMode      // 游戏模式
+  enabledRules: string[] // 启用的规则代号数组
+  gameMode: GameMode // 游戏模式
   ultimateModeOptions: UltimateModeOptions // 终极模式子选项
   theme: string
   showNumbers: boolean
@@ -67,6 +67,9 @@ export interface GameSettings {
   keyboardShortcuts: KeyboardShortcuts // 键盘快捷键配置
   mouseShortcuts: MouseShortcuts // 鼠标快捷键配置
   seed?: string // 随机种子
+  ratio: number // 问号比例 0~1
+  diffMin: number | null // 难度下限，null 表示不限制
+  diffMax: number | null // 难度上限，null 表示不限制
   showDescription: boolean
   forceHideDescription: boolean
   backgroundImage?: string // base64图片数据
@@ -81,7 +84,7 @@ export interface GameSettings {
     pointerColor: string
     pointerColorBase: string
     pointerAlpha: number
-  },
+  }
   hideEffectsOnButtons: boolean
 }
 
@@ -91,22 +94,23 @@ export const defaultSettings: GameSettings = {
   gridHeight: 5,
   mineCount: 10,
   enabledRules: [],
-  gameMode: 'expert',  // 默认推荐专家模式
+  gameMode: 'expert', // 默认推荐专家模式
   ultimateModeOptions: {
     autoHint: false,
     forceFlag: false,
     showMineCount: false,
     forceSide: false,
-    hideRemaining: false
+    hideRemaining: false,
   },
   theme: 'dark',
   showNumbers: true,
   showHints: true,
   rightClickFlag: true,
   doubleClickReveal: true,
-  serverUrl: (typeof window !== 'undefined' && window.location.hostname.includes('github'))
-    ? 'http://localhost:5050/api/'
-    : '/api/',
+  serverUrl:
+    typeof window !== 'undefined' && window.location.hostname.includes('github')
+      ? 'http://localhost:5050/api/'
+      : '/api/',
   ignoreVersionErrors: false,
   drawTransparent: false,
   showRowColLabel: false,
@@ -126,7 +130,7 @@ export const defaultSettings: GameSettings = {
     undo: 'z',
     redo: 'y',
     resetGame: 'r',
-    themeToggle: 't'
+    themeToggle: 't',
   },
   mouseShortcuts: {
     toggleDrawingToolbar: '',
@@ -138,14 +142,16 @@ export const defaultSettings: GameSettings = {
     clearCanvas: 'middle',
     undo: 'mb4',
     redo: 'mb5',
-    resetGame: ''
+    resetGame: '',
   },
   seed: '',
+  ratio: 0.3,
+  diffMin: null,
+  diffMax: null,
   showDescription: true,
   forceHideDescription: false,
   backgroundImage: '',
-  backgroundImageCss: 'opacity:0.2; filter:blur(2px);'
-  ,
+  backgroundImageCss: 'opacity:0.2; filter:blur(2px);',
   customTheme: {
     backgroundColor: '#000',
     foregroundColor: '#fff',
@@ -155,9 +161,9 @@ export const defaultSettings: GameSettings = {
     flagColor: '#ff0',
     pointerColor: 'rgba(255,255,255,0.15)',
     pointerColorBase: '#ffffff',
-    pointerAlpha: 0.15
+    pointerAlpha: 0.15,
   },
-  hideEffectsOnButtons: false
+  hideEffectsOnButtons: false,
 }
 
 const STORAGE_KEY = 'minesweeper-game-settings'
@@ -166,101 +172,102 @@ const STORAGE_KEY = 'minesweeper-game-settings'
 export const gameModeDescriptions = {
   normal: {
     title: '普通模式',
-    description: '所有谜题不需要猜测,但不禁止猜测。玩家猜测时,如果恰好猜对则不会失败。'
+    description: '所有谜题不需要猜测,但不禁止猜测。玩家猜测时,如果恰好猜对则不会失败。',
   },
   expert: {
     title: '专家模式(推荐)',
-    description: '所有谜题不需要且不允许猜测。玩家猜测时,所有剩余雷将会自动重排,使得玩家的猜测永远是错的。注意:"题目仅有唯一解"不能作为推理条件使用。'
+    description:
+      '所有谜题不需要且不允许猜测。玩家猜测时,所有剩余雷将会自动重排,使得玩家的猜测永远是错的。注意:"题目仅有唯一解"不能作为推理条件使用。',
   },
   ultimate: {
     title: '终极模式',
-    description: '终极的逻辑挑战。新翻开的线索格都会显示为星号,直到场上没有任何新非雷格可以无猜推出。此时你需要点击提示按钮。如果场上的确没有格子可以无猜推出时,星号格会变成线索,游戏继续。否则,游戏会提示一组可以继续推理的格子。注意:该模式下难度控制将不再适用,你将会在原本的简单题组里遇到极其困难的推理。此模式下,游戏前期将隐藏总雷数(部分机制除外)。'
+    description:
+      '终极的逻辑挑战。新翻开的线索格都会显示为星号,直到场上没有任何新非雷格可以无猜推出。此时你需要点击提示按钮。如果场上的确没有格子可以无猜推出时,星号格会变成线索,游戏继续。否则,游戏会提示一组可以继续推理的格子。注意:该模式下难度控制将不再适用,你将会在原本的简单题组里遇到极其困难的推理。此模式下,游戏前期将隐藏总雷数(部分机制除外)。',
   },
   puzzle: {
     title: '纸笔模式',
-    description: '所有线索在一开始即给出,不需要猜测.允许修改答案,并且没有答案校验.'
-  }
+    description: '所有线索在一开始即给出,不需要猜测.允许修改答案,并且没有答案校验.',
+  },
 } as const
 
 // 终极模式子选项描述
 export const ultimateModeOptionDescriptions = {
   autoHint: {
     symbol: '+A',
-    description: '如果勾选,则提示按钮在剩余可推格数显示为0时会被自动按下。'
+    description: '如果勾选,则提示按钮在剩余可推格数显示为0时会被自动按下。',
   },
   forceFlag: {
     symbol: '+F',
-    description: '如果勾选,则玩家必须也标出所有可以确定的雷格。'
+    description: '如果勾选,则玩家必须也标出所有可以确定的雷格。',
   },
   showMineCount: {
     symbol: '+R',
-    description: '如果勾选,总雷数不会被隐藏,游戏可能会强迫玩家在游戏前期进行总雷数相关的复杂推理。'
+    description: '如果勾选,总雷数不会被隐藏,游戏可能会强迫玩家在游戏前期进行总雷数相关的复杂推理。',
   },
   forceSide: {
     symbol: '+S',
-    description: '如果勾选,则玩家必须也标出所有可以确定的副板格。'
+    description: '如果勾选,则玩家必须也标出所有可以确定的副板格。',
   },
   hideRemaining: {
     symbol: '+!',
-    description: '如果勾选,游戏界面中不会给出剩余的可断定格数的信息。'
-  }
+    description: '如果勾选,游戏界面中不会给出剩余的可断定格数的信息。',
+  },
 } as const
-
 
 // 快捷键功能描述
 export const shortcutDescriptions = {
   toggleDrawingToolbar: {
     name: '切换绘图覆盖层',
-    category: '界面操作'
+    category: '界面操作',
   },
   useCurrentTool: {
     name: '使用当前绘画工具',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   editCell: {
     name: '编辑纸笔单元格',
-    category: '纸笔模式'
+    category: '纸笔模式',
   },
   brushTool: {
     name: '选择画笔工具',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   eraserTool: {
     name: '选择魔术橡皮',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   markerTool: {
     name: '选择标记工具',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   colorPalette: {
     name: '打开颜色面板',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   brushPanel: {
     name: '打开笔刷面板',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   clearCanvas: {
     name: '清空画布',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   undo: {
     name: '撤销',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   redo: {
     name: '重做',
-    category: '绘图工具'
+    category: '绘图工具',
   },
   resetGame: {
     name: '重置游戏',
-    category: '游戏操作'
+    category: '游戏操作',
   },
   themeToggle: {
     name: '切换主题',
-    category: '界面操作'
-  }
+    category: '界面操作',
+  },
 } as const
 
 // 从 localStorage 加载设置
@@ -327,7 +334,7 @@ function createSettingsInstance() {
   // 监听设置变化，自动保存到 localStorage
   watch(
     settings,
-    (newSettings) => {
+    newSettings => {
       saveSettings(newSettings)
     },
     { deep: true }
@@ -339,10 +346,7 @@ function createSettingsInstance() {
   }
 
   // 更新特定设置项
-  const updateSetting = <K extends keyof GameSettings>(
-    key: K,
-    value: GameSettings[K]
-  ) => {
+  const updateSetting = <K extends keyof GameSettings>(key: K, value: GameSettings[K]) => {
     settings.value[key] = value
   }
 
