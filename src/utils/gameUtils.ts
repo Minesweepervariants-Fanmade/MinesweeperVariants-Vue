@@ -6,21 +6,26 @@ import type { BoardMetadata, NewGameResponse } from '@/types/game'
 
 // 创建新游戏的参数接口
 export interface CreateGameParams {
-  size: string  // 例如 "5x5"
+  size: string // 例如 "5x5"
   rules: string // 例如 "V,O"
-  mode: string  // 例如 "EXPERT"
+  mode: string // 例如 "EXPERT"
   total: string // 总雷数
   u_mode?: string // 可选的终极模式选项
   dye?: string // 可选的染色参数
   mask?: string // 可选的掩码参数
   seed?: string // 可选的种子参数
+  ratio?: string // 问号比例
+  diff?: string // 难度范围 "lower,upper"
 }
 
 export function generateRandomSeedString(): string {
   return Math.floor(Math.random() * 100000).toString()
 }
 
-export async function newGame(params: CreateGameParams, onProgress?: (_progress: number) => void): Promise<BoardMetadata | undefined> {
+export async function newGame(
+  params: CreateGameParams,
+  onProgress?: (_progress: number) => void
+): Promise<BoardMetadata | undefined> {
   try {
     const urlParams = new URLSearchParams({
       size: params.size,
@@ -30,11 +35,15 @@ export async function newGame(params: CreateGameParams, onProgress?: (_progress:
       u_mode: params.u_mode || '',
       dye: params.dye || '',
       mask: params.mask || '',
-      seed: params.seed || ''
+      seed: params.seed || '',
+      diff: params.diff || '*,*',
+      ratio: params.ratio || '0.3',
     })
     const result = await fetchWithoutValidation(
       `${getApiEndpoint('new')}?${urlParams.toString()}`,
-      undefined, undefined, onProgress
+      undefined,
+      undefined,
+      onProgress
     )
 
     if (result.error) {
@@ -51,25 +60,23 @@ export async function newGame(params: CreateGameParams, onProgress?: (_progress:
     }
 
     const { initializeGame } = useGameConfig()
-    const { metadata } = await initializeGame() || {}
+    const { metadata } = (await initializeGame()) || {}
     return metadata
-
   } catch (err) {
     const errorMessage = err instanceof Error ? err.message : 'Unknown error creating new game'
     window.alert(`Error when newgame: ${errorMessage}`)
   }
 }
 
-
 export function getGameParams(): CreateGameParams {
   const { settings } = useSettings()
 
   // 将游戏模式转换为API需要的大写格式
   const modeMap = {
-    'normal': 'NORMAL',
-    'expert': 'EXPERT',
-    'ultimate': 'ULTIMATE',
-    'puzzle': 'PUZZLE'
+    normal: 'NORMAL',
+    expert: 'EXPERT',
+    ultimate: 'ULTIMATE',
+    puzzle: 'PUZZLE',
   } as const
 
   // 构建游戏尺寸字符串
@@ -116,6 +123,16 @@ export function getGameParams(): CreateGameParams {
     seed = generateRandomSeedString()
   }
 
+  // 问号比例
+  const ratio = settings.value.ratio.toString()
+
+  // 难度范围序列化
+  const dMin = settings.value.diffMin
+  const dMax = settings.value.diffMax
+  const diffMinStr = dMin != null && dMin !== '' ? dMin.toString() : '*'
+  const diffMaxStr = dMax != null && dMax !== '' ? dMax.toString() : '*'
+  const diff = `${diffMinStr},${diffMaxStr}`
+
   return {
     size,
     rules,
@@ -124,6 +141,8 @@ export function getGameParams(): CreateGameParams {
     u_mode,
     dye,
     mask,
-    seed
+    seed,
+    ratio,
+    diff,
   }
 }
